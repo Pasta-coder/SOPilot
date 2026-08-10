@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOPilot Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SOPilot</h1>
+            <p>Hands-Free Lab Voice Assistant</p>
+        </header>
+
+        <main>
+            <div class="status-panel">
+                <div class="status-indicator"></div>
+                <h2 id="status-text">Ready to assist</h2>
+            </div>
+            
+            <div class="upload-panel">
+                <p>Upload a custom SOP document (MD, PDF, PPT) for this session.</p>
+                <div class="upload-controls">
+                    <input type="file" id="doc-upload" accept=".md,.pdf,.ppt,.pptx" class="file-input">
+                    <button id="upload-btn" class="btn secondary">
+                        <span class="icon">📄</span> Upload
+                    </button>
+                </div>
+                <div id="upload-status" class="status-message"></div>
+            </div>
+            
+            <div class="current-step-panel">
+                <h3>Current Task State</h3>
+                <p id="current-step">Not started</p>
+            </div>
+
+            <div class="controls">
+                <button id="enable-btn" class="btn primary">
+                    <span class="icon">🎤</span> Enable Hands-Free Mode
+                </button>
+            </div>
+
+            <div class="transcript-panel">
+                <h3>Transcript</h3>
+                <div id="transcript-log" class="log-container"></div>
+            </div>
+            
+            <audio id="audio-playback" style="display: none;"></audio>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
